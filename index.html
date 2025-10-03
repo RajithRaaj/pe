@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Ethics Seminar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for smooth slide transitions */
+        .slider-wrapper {
+            transition: transform 0.5s ease-in-out;
+        }
+        /* Custom styles for the preloader fade-out animation */
+        #preloader {
+            transition: opacity 0.5s ease-in-out;
+        }
+        .nav-button {
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .nav-button:hover {
+            background-color: rgba(0, 0, 0, 0.7);
+            transform: scale(1.1);
+        }
+        .nav-button:active {
+            transform: scale(1.0);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 font-sans antialiased">
+
+    <!-- Preloader Section -->
+    <div id="preloader" class="fixed inset-0 bg-gray-900 flex flex-col items-center justify-center z-50">
+        <div class="loader ease-linear rounded-full border-4 border-t-4 border-gray-200 h-12 w-12 mb-4 animate-spin" style="border-top-color: #4f46e5;"></div>
+        <h1 class="text-white text-2xl font-bold tracking-wider">Professional Ethics Seminar</h1>
+        <p class="text-gray-400 mt-2">Loading Presentation...</p>
+    </div>
+
+    <!-- Main Content: Hidden until preloader finishes -->
+    <main id="main-content" class="hidden relative w-full min-h-screen flex items-center justify-center p-4 md:p-8">
+
+        <!-- Slider Container -->
+        <div class="w-full max-w-5xl mx-auto overflow-hidden relative rounded-lg shadow-2xl">
+            <!-- Slider Wrapper: This element moves -->
+            <div id="slider-wrapper" class="slider-wrapper flex">
+
+                <!-- Slide 1 -->
+                <div class="slide w-full flex-shrink-0">
+                    <div class="aspect-w-16 aspect-h-9 bg-black">
+                         <!-- Iframe for the presentation -->
+                        <iframe 
+                            src="https://gamma.app/embed/dcre2l12mcx1j8t" 
+                            class="w-full h-full"
+                            allow="fullscreen" 
+                            title="About the Tata Group of Companies">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Slide 2 (Placeholder) -->
+                <div class="slide w-full flex-shrink-0">
+                    <div class="aspect-w-16 aspect-h-9 bg-gray-800 flex items-center justify-center">
+                        <div class="text-center text-white p-8">
+                            <h2 class="text-3xl font-bold mb-4">Second Presentation</h2>
+                            <p class="text-gray-300">This is a placeholder for another slide or embedded content. You can add more iframes here.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Navigation: Previous Button -->
+        <button id="prevBtn" class="nav-button absolute left-4 md:left-8 top-1/2 -translate-y-1/2 bg-black bg-opacity-50 text-white p-3 rounded-full z-10">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+        </button>
+
+        <!-- Navigation: Next Button -->
+        <button id="nextBtn" class="nav-button absolute right-4 md:right-8 top-1/2 -translate-y-1/2 bg-black bg-opacity-50 text-white p-3 rounded-full z-10">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+        </button>
+    </main>
+
+    <script>
+        // Wait for the window to fully load all content
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            const mainContent = document.getElementById('main-content');
+
+            // Set a minimum time for the preloader to be visible
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                // Wait for the fade-out transition to finish before hiding it
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                    mainContent.classList.remove('hidden');
+                    mainContent.classList.add('flex');
+                }, 500);
+            }, 2000); // Preloader visible for at least 2 seconds
+        });
+
+        // --- Slider Logic ---
+        const sliderWrapper = document.getElementById('slider-wrapper');
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        let currentIndex = 0;
+        const totalSlides = slides.length;
+
+        // Function to move the slider
+        function updateSliderPosition() {
+            sliderWrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
+        }
+
+        // Event listener for the "Next" button
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            updateSliderPosition();
+        });
+
+        // Event listener for the "Previous" button
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+            updateSliderPosition();
+        });
+
+    </script>
+</body>
+</html>
